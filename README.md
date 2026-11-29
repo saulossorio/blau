@@ -30,7 +30,8 @@ blau/
 │   ├── card/               ← .proj-cat-card
 │   ├── social-tag/         ← .social-tag
 │   ├── pill/               ← .label-tag, .hero-role-tag, .proj-type, .eyebrow
-│   └── modal/              ← .img-modal-overlay (lightbox + carousel)
+│   ├── modal/              ← .img-modal-overlay (lightbox + carousel)
+│   └── pager/              ← .blau-pager (previous / next page)
 │
 ├── docs/
 │   └── docs.css            ← documentation page chrome (.ds-* classes only)

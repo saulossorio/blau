@@ -1,0 +1,16 @@
+/*
+  Pager styles are defined in styles/global.css under section 24.
+  BEM classes:
+
+  .blau-pager               — two-column grid (stacks below 860px)
+  .blau-pager__link         — one destination (no box, no border)
+  .blau-pager__link--prev   — left column, arrow points back
+  .blau-pager__link--next   — right column, mirrored, right-aligned
+  .blau-pager__dir          — direction label with arrow (.75rem, --light)
+  .blau-pager__arrow        — moves 4px in its direction on hover/focus
+  .blau-pager__title        — page title (Raleway 1.6rem), turns --blue on hover/focus
+  .blau-pager__desc         — one-line description (.82rem, --mid)
+
+  Use only one link when there is no previous or next page:
+  a lone --next link still sits in the right column.
+*/

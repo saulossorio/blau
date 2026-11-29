@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pager — Blau Components</title>
+  <link rel="stylesheet" href="../../styles/variables.css"/>
+  <link rel="stylesheet" href="../../styles/global.css"/>
+  <style>
+    body { padding: 3rem; max-width: 900px; margin: 0 auto; }
+    h1 { font-family: var(--font-title); font-size: 1.3rem; margin-bottom: 2rem; }
+  </style>
+</head>
+<body>
+
+  <h1>Pager</h1>
+
+  <nav class="blau-pager" aria-label="More projects">
+    <a class="blau-pager__link blau-pager__link--prev" href="#">
+      <span class="blau-pager__dir"><span class="blau-pager__arrow" aria-hidden="true">←</span> Previous project</span>
+      <span class="blau-pager__title">Blau</span>
+      <span class="blau-pager__desc">Design system of this portfolio.</span>
+    </a>
+    <a class="blau-pager__link blau-pager__link--next" href="#">
+      <span class="blau-pager__dir">Next project <span class="blau-pager__arrow" aria-hidden="true">→</span></span>
+      <span class="blau-pager__title">Grin</span>
+      <span class="blau-pager__desc">Design system for web tools that work with data.</span>
+    </a>
+  </nav>
+
+</body>
+</html>

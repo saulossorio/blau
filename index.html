@@ -442,7 +442,7 @@
     ══════════════════════════════════════════════ -->
     <section class="blau-docs-section" id="navigation">
       <h2 class="blau-docs-section__title">Navigation</h2>
-      <p class="blau-docs-section__desc">Sidebar nav and language switcher. All states are live — click to interact.</p>
+      <p class="blau-docs-section__desc">Sidebar nav, language switcher and pager. All states are live — click to interact.</p>
 
       <div class="blau-docs-grid">
         <div class="blau-docs-demo">
@@ -463,6 +463,23 @@
             <button class="blau-lang__btn blau-docs-lb" onclick="document.querySelectorAll('.blau-docs-lb').forEach(b=>b.classList.remove('blau-lang__btn--active'));this.classList.add('blau-lang__btn--active')"><span>ES</span></button>
           </div>
           <div class="blau-docs-demo__meta"><div><p class="blau-docs-demo__name">Language switcher</p><p class="blau-docs-demo__desc">0.7rem · weight 600 · letter-spacing .08em · no border · Active: tint bg rgba(blue,.07) · Hover: blue sweep from left</p></div><div class="blau-docs-tags"><span class="blau-docs-class">.blau-lang__btn</span><span class="blau-docs-class">.blau-lang__btn--active</span></div></div>
+        </div>
+        <div class="blau-docs-demo" style="grid-column:1 / -1;">
+          <div class="blau-docs-demo__preview" style="display:block;padding:2rem 2.5rem;">
+            <nav class="blau-pager" aria-label="Pager example">
+              <a class="blau-pager__link blau-pager__link--prev" href="#navigation">
+                <span class="blau-pager__dir"><span class="blau-pager__arrow" aria-hidden="true">←</span> Previous project</span>
+                <span class="blau-pager__title">Blau</span>
+                <span class="blau-pager__desc">Design system of this portfolio.</span>
+              </a>
+              <a class="blau-pager__link blau-pager__link--next" href="#navigation">
+                <span class="blau-pager__dir">Next project <span class="blau-pager__arrow" aria-hidden="true">→</span></span>
+                <span class="blau-pager__title">Grin</span>
+                <span class="blau-pager__desc">Design system for web tools that work with data.</span>
+              </a>
+            </nav>
+          </div>
+          <div class="blau-docs-demo__meta"><div><p class="blau-docs-demo__name">Pager</p><p class="blau-docs-demo__desc">Previous / next page at the end of a case study · No box · Label .75rem --light · Title Raleway 1.6rem · Hover and focus: title --blue, arrow moves 4px · Stacks below 860px</p></div><div class="blau-docs-tags"><span class="blau-docs-class">.blau-pager</span><span class="blau-docs-class">.blau-pager__link--prev</span><span class="blau-docs-class">.blau-pager__link--next</span></div></div>
         </div>
       </div>
     </section>

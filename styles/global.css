@@ -920,7 +920,40 @@ a.blau-card--soon:hover .blau-card__arrow { color: var(--light); transform: none
 .blau-a11y-btn--active { background: var(--blue-tint); border-color: var(--blue); color: var(--blue); }
 
 
-/* ── 24. RESPONSIVE ─────────────────────────────────────────── */
+/* ── 24. PAGER (previous / next) ─────────────────────────── */
+/* End-of-page navigation between sibling pages, e.g. case studies.
+   No box: direction label + arrow, title, description.
+   Previous sits left, next sits right and mirrors it.          */
+.blau-pager {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 4rem; row-gap: 2rem;
+}
+.blau-pager__link {
+  display: flex; flex-direction: column; gap: .5rem;
+  text-decoration: none; color: inherit;
+  padding: .5rem 0; border-radius: 4px;
+}
+.blau-pager__link--next { grid-column: 2; align-items: flex-end; text-align: right; }
+.blau-pager__dir {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .75rem; color: var(--light);
+}
+.blau-pager__arrow { display: inline-block; transition: transform .25s cubic-bezier(.22,.61,.36,1); }
+.blau-pager__title {
+  font-family: var(--font-title); font-size: 1.6rem; font-weight: 600;
+  line-height: 1.15; color: var(--text);
+  transition: color .2s;
+}
+.blau-pager__desc { font-size: .82rem; color: var(--mid); line-height: 1.75; max-width: 28rem; }
+.blau-pager__link:hover .blau-pager__title,
+.blau-pager__link:focus-visible .blau-pager__title { color: var(--blue); }
+.blau-pager__link--prev:hover .blau-pager__arrow,
+.blau-pager__link--prev:focus-visible .blau-pager__arrow { transform: translateX(-4px); }
+.blau-pager__link--next:hover .blau-pager__arrow,
+.blau-pager__link--next:focus-visible .blau-pager__arrow { transform: translateX(4px); }
+
+
+/* ── 25. RESPONSIVE ─────────────────────────────────────────── */
 @media (max-width: 1200px) {
   .blau-work__item        { grid-template-columns: 1fr 300px; gap: 2.5rem; }
   .blau-section           { padding: 5rem 4rem 4rem; }
@@ -928,6 +961,8 @@ a.blau-card--soon:hover .blau-card__arrow { color: var(--light); transform: none
 }
 
 @media (max-width: 860px) {
+  .blau-pager              { grid-template-columns: 1fr; }
+  .blau-pager__link--next  { grid-column: auto; align-items: flex-start; text-align: left; }
   html, body              { overflow-x: hidden; }
   .blau-sidebar           { display: none; }
   .blau-mobile-header     { display: flex; }
