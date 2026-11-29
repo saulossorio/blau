@@ -921,36 +921,49 @@ a.blau-card--soon:hover .blau-card__arrow { color: var(--light); transform: none
 
 
 /* ── 24. PAGER (previous / next) ─────────────────────────── */
-/* End-of-page navigation between sibling pages, e.g. case studies.
-   No box: direction label + arrow, title, description.
-   Previous sits left, next sits right and mirrors it.          */
+/* Quiet end-of-page navigation between sibling pages, e.g. case studies.
+   Not a call to action: no border or fill at rest, small type.
+   Two-column grid (4rem gap, like a two-column text grid above it):
+   previous sits on the left edge of column 1, next on the right edge of
+   column 2. Each link = arrow (outer side) + label + title.
+   The padded link box is the hit area; hover / focus show it with a
+   --tag-bg background and turn the title --blue. */
 .blau-pager {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 4rem; row-gap: 2rem;
+  column-gap: 4rem;
 }
 .blau-pager__link {
-  display: flex; flex-direction: column; gap: .5rem;
-  text-decoration: none; color: inherit;
-  padding: .5rem 0; border-radius: 4px;
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 8px 12px; border-radius: 8px;
+  text-decoration: none; color: var(--text);
+  transition: background-color .2s, color .2s;
+  max-width: 100%;
 }
-.blau-pager__link--next { grid-column: 2; align-items: flex-end; text-align: right; }
-.blau-pager__dir {
-  display: inline-flex; align-items: center; gap: .5rem;
-  font-size: .75rem; color: var(--light);
+.blau-pager__prev { grid-column: 1; justify-self: start; margin-left: -12px; }
+.blau-pager__next { grid-column: 2; justify-self: end; margin-right: -12px;
+                    flex-direction: row-reverse; text-align: right; }
+.blau-pager__arrow {
+  flex-shrink: 0; width: 18px; height: 18px; color: var(--blue);
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .25s cubic-bezier(.22,.61,.36,1);
 }
-.blau-pager__arrow { display: inline-block; transition: transform .25s cubic-bezier(.22,.61,.36,1); }
+.blau-pager__text  { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.blau-pager__label { font-size: .75rem; line-height: 1.5; color: var(--mid); }
 .blau-pager__title {
-  font-family: var(--font-title); font-size: 1.6rem; font-weight: 600;
-  line-height: 1.15; color: var(--text);
+  font-family: var(--font-title); font-size: .93rem; font-weight: 600; line-height: 1.15;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   transition: color .2s;
 }
-.blau-pager__desc { font-size: .82rem; color: var(--mid); line-height: 1.75; max-width: 28rem; }
+.blau-pager__link:hover, .blau-pager__link:focus-visible { background: var(--tag-bg); }
+.blau-pager__link:focus-visible { border-radius: 8px; }
 .blau-pager__link:hover .blau-pager__title,
 .blau-pager__link:focus-visible .blau-pager__title { color: var(--blue); }
-.blau-pager__link--prev:hover .blau-pager__arrow,
-.blau-pager__link--prev:focus-visible .blau-pager__arrow { transform: translateX(-4px); }
-.blau-pager__link--next:hover .blau-pager__arrow,
-.blau-pager__link--next:focus-visible .blau-pager__arrow { transform: translateX(4px); }
+.blau-pager__prev:hover .blau-pager__arrow, .blau-pager__prev:focus-visible .blau-pager__arrow { transform: translateX(-4px); }
+.blau-pager__next:hover .blau-pager__arrow, .blau-pager__next:focus-visible .blau-pager__arrow { transform: translateX(4px); }
+
+@media (max-width: 860px) {
+  .blau-pager { column-gap: 12px; }
+}
 
 
 /* ── 25. RESPONSIVE ─────────────────────────────────────────── */
@@ -961,8 +974,6 @@ a.blau-card--soon:hover .blau-card__arrow { color: var(--light); transform: none
 }
 
 @media (max-width: 860px) {
-  .blau-pager              { grid-template-columns: 1fr; }
-  .blau-pager__link--next  { grid-column: auto; align-items: flex-start; text-align: left; }
   html, body              { overflow-x: hidden; }
   .blau-sidebar           { display: none; }
   .blau-mobile-header     { display: flex; }

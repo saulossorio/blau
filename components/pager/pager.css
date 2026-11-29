@@ -1,16 +1,20 @@
 /*
   Pager styles are defined in styles/global.css under section 24.
-  BEM classes:
+  Quiet previous / next navigation at the end of a page (case study).
+  Not a call to action: no border, no fill at rest, small type.
 
-  .blau-pager               — two-column grid (stacks below 860px)
-  .blau-pager__link         — one destination (no box, no border)
-  .blau-pager__link--prev   — left column, arrow points back
-  .blau-pager__link--next   — right column, mirrored, right-aligned
-  .blau-pager__dir          — direction label with arrow (.75rem, --light)
-  .blau-pager__arrow        — moves 4px in its direction on hover/focus
-  .blau-pager__title        — page title (Raleway 1.6rem), turns --blue on hover/focus
-  .blau-pager__desc         — one-line description (.82rem, --mid)
+  .blau-pager          — two-column grid, column gap 4rem (12px under 860px)
+  .blau-pager__link    — compact link, padding 8px 12px, radius 8px;
+                         the padded box is the hit area
+  .blau-pager__prev    — column 1, left edge (margin -12px so the arrow
+                         lines up with the column's text edge)
+  .blau-pager__next    — column 2, right edge; arrow on the right,
+                         text right-aligned (stays in column 2 when alone)
+  .blau-pager__arrow   — inline SVG, 18px, 2px stroke, --blue;
+                         moves 4px outward on hover/focus
+  .blau-pager__label   — "Previous" / "Next", .75rem, --mid
+  .blau-pager__title   — page title, Raleway .93rem 600, --text, one line
 
-  Use only one link when there is no previous or next page:
-  a lone --next link still sits in the right column.
+  Hover and keyboard focus: --tag-bg background, title turns --blue.
+  Reduced motion: global rule removes the transitions.
 */
