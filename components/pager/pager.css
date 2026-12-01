@@ -4,7 +4,7 @@
   Not a call to action: no border, no fill at rest, small type.
 
   .blau-pager          — two-column grid, column gap 4rem (12px under 860px)
-  .blau-pager__link    — compact link, padding 8px 12px, radius 8px;
+  .blau-pager__link    — compact link, padding 8px 20px, fully rounded (100px), gray outline (blue on hover/focus);
                          the padded box is the hit area
   .blau-pager__prev    — column 1, left edge (margin -12px so the arrow
                          lines up with the column's text edge)

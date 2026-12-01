@@ -1,4 +1,4 @@
-# Blau — Design System v1.0
+# Blau — Design System v1.1
 
 Design system behind Saúl Ossorio's portfolio. All tokens, components, and patterns in one place.
 
@@ -104,6 +104,12 @@ blauTheme.setTheme('dark');          // 'light' | 'dark' | 'high-contrast'
 blauTheme.cycleTheme();              // rotate through all three
 blauTheme.getCurrentTheme();         // → 'light'
 ```
+
+---
+
+## Buttons vs tags
+
+Clickable buttons always have an outline (`.blau-btn`, `.blau-btn--primary`, `.blau-pager__link`). Tags and labels are filled and have no outline (`.label-tag`, `.proj-type`). One primary button per group.
 
 ---
 
